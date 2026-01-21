@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail de l'exercice</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .exercise-detail-container {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            color: #fff;
+        }
+        .exercise-detail-image {
+            width: 100%;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+        .exercise-detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .exercise-detail-tags {
+            margin-bottom: 1rem;
+        }
+        .exercise-detail-tag {
+            background: #6366f1;
+            color: #fff;
+            border-radius: 0.5rem;
+            padding: 0.2rem 0.7rem;
+            margin-right: 0.5rem;
+            font-size: 1rem;
+        }
+        .exercise-detail-section {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="Irontrack.html" class="logo">IronTrack</a>
+        </div>
+    </nav>
+    <div class="exercise-detail-container" id="exercise-detail">
+        <!-- Content will be loaded by JS -->
+    </div>
+    <script>
+    // Example exercise data
+    const exercises = {
+        "developpe-couche": {
+            name: "Développé Couché",
+            image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800",
+            tags: ["Pectoraux", "Force"],
+            description: "Exercice classique pour développer les pectoraux, les épaules et les triceps.",
+            muscles: "Pectoraux, épaules, triceps",
+            tips: [
+                "Gardez les pieds au sol",
+                "Contrôlez la descente",
+                "Ne cambrez pas excessivement le dos"
+            ],
+            series: 4,
+            repetitions: 12,
+            rest: "90s"
+        },
+        "squats": {
+            name: "Squats",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800",
+            tags: ["Jambes", "Force"],
+            description: "Exercice fondamental pour renforcer les jambes et développer la force globale.",
+            muscles: "Quadriceps, fessiers, ischio-jambiers, bas du dos",
+            tips: [
+                "Gardez le dos droit",
+                "Descendez jusqu'à ce que les cuisses soient parallèles au sol",
+                "Poussez à travers les talons"
+            ],
+            series: 5,
+            repetitions: 8,
+            rest: "120s"
+        },
+        "tractions": {
+            name: "Tractions",
+            image: "https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?auto=format&fit=crop&w=800",
+            tags: ["Dos", "Biceps"],
+            description: "Excellent exercice pour développer le dos et les biceps.",
+            muscles: "Grand dorsal, biceps, avant-bras",
+            tips: [
+                "Gardez les épaules basses",
+                "Montez le menton au-dessus de la barre",
+                "Contrôlez la descente"
+            ],
+            series: 3,
+            repetitions: 10,
+            rest: "60s"
+        },
+        "pull-ups": {
+            name: "Pull Ups",
+            image: "https://zoluko.nl/cdn/shop/articles/pull_up.jpg?v=1651314151&width=900",
+            tags: ["Dos", "Biceps", "Avancé"],
+            description: "Exercice avancé pour développer la force du haut du corps et la largeur du dos.",
+            muscles: "Grand dorsal, biceps, trapèzes",
+            tips: [
+                "Gardez le corps gainé",
+                "Utilisez une prise adaptée",
+                "Expirez en montant"
+            ],
+            series: 4,
+            repetitions: 8,
+            rest: "90s"
+        },
+        "deadlift": {
+            name: "Deadlift",
+            image: "https://images.unsplash.com/photo-1517960413843-0aee8e2d471c?auto=format&fit=crop&w=800",
+            tags: ["Dos", "Jambes", "Force"],
+            description: "Exercice complet pour le dos, les jambes et la force globale.",
+            muscles: "Dos, jambes, fessiers, avant-bras",
+            tips: [
+                "Gardez le dos droit",
+                "Soulevez avec les jambes",
+                "Ne cambrez pas le dos"
+            ],
+            series: 5,
+            repetitions: 5,
+            rest: "180s"
+        },
+        "shoulder-press": {
+            name: "Shoulder Press",
+            image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800",
+            tags: ["Épaules", "Triceps", "Force"],
+            description: "Développe la force des épaules et des triceps.",
+            muscles: "Épaules, triceps, haut de la poitrine",
+            tips: [
+                "Gardez les poignets alignés",
+                "Poussez droit au-dessus de la tête",
+                "Stabilisez le tronc"
+            ],
+            series: 4,
+            repetitions: 10,
+            rest: "90s"
+        },
+        "crunches": {
+            name: "Crunches",
+            image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800",
+            tags: ["Abdominaux", "Tronc"],
+            description: "Renforce les abdominaux et améliore la stabilité du tronc.",
+            muscles: "Abdominaux, obliques",
+            tips: [
+                "Ne tirez pas sur la nuque",
+                "Contractez les abdos à chaque répétition",
+                "Gardez les pieds au sol"
+            ],
+            series: 3,
+            repetitions: 20,
+            rest: "45s"
+        },
+        "barbell-row": {
+            name: "Barbell Row",
+            image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800",
+            tags: ["Dos", "Biceps"],
+            description: "Exercice clé pour renforcer le dos, les biceps et l'arrière d'épaules.",
+            muscles: "Grand dorsal, trapèzes, biceps, deltoïdes postérieurs",
+            tips: [
+                "Gardez le dos droit",
+                "Tirez la barre vers le bas du ventre",
+                "Contrôlez la descente"
+            ],
+            series: 4,
+            repetitions: 10,
+            rest: "90s"
+        }
+    };
+
+    // Get parameters from URL
+    function getUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+            name: params.get('name'),
+            image: params.get('image')
+        };
+    }
+
+    function renderExerciseDetail() {
+        const params = getUrlParams();
+        const exercise = exercises[params.name];
+        const container = document.getElementById('exercise-detail');
+        
+        if (!exercise) {
+            container.innerHTML = '<h2>Exercice non trouvé</h2><p>Veuillez revenir à la liste des exercices.</p>';
+            return;
+        }
+        
+        // Use the image from URL parameter if available, otherwise use the default image
+        const imageUrl = params.image || exercise.image;
+        
+        container.innerHTML = `
+            <img src="${imageUrl}" alt="${exercise.name}" class="exercise-detail-image">
+            <h1 class="exercise-detail-title">${exercise.name}</h1>
+            <div class="exercise-detail-tags">
+                ${exercise.tags.map(tag => `<span class='exercise-detail-tag'>${tag}</span>`).join(' ')}
+            </div>
+            <div class="exercise-detail-section"><strong>Description :</strong> ${exercise.description}</div>
+            <div class="exercise-detail-section"><strong>Groupes musculaires :</strong> ${exercise.muscles}</div>
+            <div class="exercise-detail-section"><strong>Conseils :</strong><ul>${exercise.tips.map(tip => `<li>${tip}</li>`).join('')}</ul></div>
+            <div class="exercise-detail-section"><strong>Séries :</strong> ${exercise.series} &nbsp; <strong>Répétitions :</strong> ${exercise.repetitions} &nbsp; <strong>Repos :</strong> ${exercise.rest}</div>
+        `;
+    }
+    renderExerciseDetail();
+    </script>
+</body>
+</html>

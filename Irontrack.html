@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronTrack - Exercices</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Exercise Page Specific Styles */
+        .exercises-header {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            text-align: center;
+        }
+
+        .exercises-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .exercises-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-lg);
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+        }
+
+        .exercise-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+        }
+
+        .exercise-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .exercise-content {
+            padding: 1.5rem;
+        }
+
+        .exercise-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .exercise-content p {
+            color: var(--gray);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .exercise-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .exercise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .exercises-header {
+                padding: 3rem 1.5rem;
+            }
+
+            .exercises-header h1 {
+                font-size: 2rem;
+            }
+
+            .exercises-grid {
+                padding: 2rem 1.5rem;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo">IronTrack</a>
+            <div class="nav-menu">
+                <a href="Irontrack.html" class="active">Exercices</a>
+                <a href="programmes.html">Programmes</a>
+                <a href="statistiques.html">Statistiques</a>
+                <a href="profil.html">Profil</a>
+            </div>
+            <div class="nav-actions">
+                <a href="parametres.html" class="btn btn-icon">
+                    <i class="fas fa-gear"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Exercises Header -->
+    <header class="exercises-header">
+        <h1>Bibliothèque d'Exercices</h1>
+        <p>Découvrez notre collection complète d'exercices avec des instructions détaillées et suivez vos progrès.</p>
+        <div class="search-bar">
+            <input type="text" id="exercise-search" placeholder="Rechercher un exercice...">
+            <i class="fas fa-search"></i>
+        </div>
+    </header>
+
+    <!-- Exercises Grid -->
+    <main class="exercises-grid">
+        <!-- Exercise Card 1 -->
+        <a href="exercise-detail.html?name=developpe-couche" class="exercise-link">
+<article class="exercise-card fade-in">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800" alt="Développé couché" class="exercise-image">
+            <div class="exercise-content">
+                <h3>Développé Couché</h3>
+                <p>Exercice classique pour développer les pectoraux, les épaules et les triceps.</p>
+                <div class="exercise-tags">
+                    <span class="tag">Pectoraux</span>
+                    <span class="tag">Force</span>
+                </div>
+                <div class="exercise-stats">
+                    <div class="stat">
+                        <div class="stat-label">Séries</div>
+                        <div class="stat-value">4</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Répétitions</div>
+                        <div class="stat-value">12</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Repos</div>
+                        <div class="stat-value">90s</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        </a>
+
+        <!-- Exercise Card 2 -->
+        <a href="exercise-detail.html?name=squats" class="exercise-link">
+        <article class="exercise-card fade-in">
+            <img src="https://www.newbodyplan.co.uk/wp-content/uploads/2021/12/Squat-like-a-pro-burn-fat-leg-strength-muscle.jpg" alt="Squats" class="exercise-image">
+            <div class="exercise-content">
+                <h3>Squats</h3>
+                <p>Exercice fondamental pour renforcer les jambes et développer la force globale.</p>
+                <div class="exercise-tags">
+                    <span class="tag">Jambes</span>
+                    <span class="tag">Force</span>
+                </div>
+                <div class="exercise-stats">
+                    <div class="stat">
+                        <div class="stat-label">Séries</div>
+                        <div class="stat-value">5</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Répétitions</div>
+                        <div class="stat-value">8</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Repos</div>
+                        <div class="stat-value">120s</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        </a>
+
+        <!-- Exercise Card 3 -->
+        <a href="exercise-detail.html?name=tractions" class="exercise-link">
+        <article class="exercise-card fade-in">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-Ww6cxHiXknfjQC3vfXlD6olFLVQOAPk6WA&s" alt="Tractions" class="exercise-image">
+            <div class="exercise-content">
+                <h3>Tractions</h3>
+                <p>Excellent exercice pour développer le dos et les biceps.</p>
+                <div class="exercise-tags">
+                    <span class="tag">Dos</span>
+                    <span class="tag">Biceps</span>
+                </div>
+                <div class="exercise-stats">
+                    <div class="stat">
+                        <div class="stat-label">Séries</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Répétitions</div>
+                        <div class="stat-value">10</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Repos</div>
+                        <div class="stat-value">60s</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        </a>
+
+        <!-- Exercise Card 4 - Pull Ups -->
+        <a href="exercise-detail.html?name=pull-ups" class="exercise-link">
+        <article class="exercise-card fade-in">
+            <img src="https://zoluko.nl/cdn/shop/articles/pull_up.jpg?v=1651314151&width=900" alt="Pull Ups" class="exercise-image">
+            <div class="exercise-content">
+                <h3>Pull Ups</h3>
+                <p>Exercice avancé pour développer la force du haut du corps et la largeur du dos.</p>
+                <div class="exercise-tags">
+                    <span class="tag">Dos</span>
+                    <span class="tag">Biceps</span>
+                    <span class="tag">Avancé</span>
+                </div>
+                <div class="exercise-stats">
+                    <div class="stat">
+                        <div class="stat-label">Séries</div>
+                        <div class="stat-value">4</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Répétitions</div>
+                        <div class="stat-value">8</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Repos</div>
+                        <div class="stat-value">90s</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+</a>
+            <!-- Exercise Card 5 - Deadlift -->
+            <a href="exercise-detail.html?name=deadlift" class="exercise-link">
+            <article class="exercise-card fade-in">
+                <img src="https://au.gymshark.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F8urtyqugdt2l%2F5ZN0GgcR2fSncFwnKuL1RP%2Fe603ba111e193d35510142c7eff9aae4%2Fdesktop-deadlift.jpg&w=1920&q=85" width="300" height="300" alt="Deadlift" class="exercise-image">
+                <div class="exercise-content">
+                    <h3>Deadlift</h3>
+                    <p>Exercice complet pour le dos, les jambes et la force globale.</p>
+                    <div class="exercise-tags">
+                        <span class="tag">Dos</span>
+                        <span class="tag">Jambes</span>
+                        <span class="tag">Force</span>
+                    </div>
+                    <div class="exercise-stats">
+                        <div class="stat">
+                            <div class="stat-label">Séries</div>
+                            <div class="stat-value">5</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Répétitions</div>
+                            <div class="stat-value">5</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Repos</div>
+                            <div class="stat-value">180s</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            </a>
+
+            <!-- Exercise Card 6 - Shoulder Press -->
+            <a href="exercise-detail.html?name=shoulder-press" class="exercise-link">
+            <article class="exercise-card fade-in">
+                <img src="https://i0.wp.com/www.muscleandfitness.com/wp-content/uploads/2019/01/dennis-wolf-military-press.png?quality=86&strip=all" alt="Shoulder Press" class="exercise-image">
+                <div class="exercise-content">
+                    <h3>Shoulder Press</h3>
+                    <p>Développe la force des épaules et des triceps.</p>
+                    <div class="exercise-tags">
+                        <span class="tag">Épaules</span>
+                        <span class="tag">Triceps</span>
+                        <span class="tag">Force</span>
+                    </div>
+                    <div class="exercise-stats">
+                        <div class="stat">
+                            <div class="stat-label">Séries</div>
+                            <div class="stat-value">4</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Répétitions</div>
+                            <div class="stat-value">10</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Repos</div>
+                            <div class="stat-value">90s</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            </a>
+
+            <!-- Exercise Card 7 - Crunches -->
+            <a href="exercise-detail.html?name=crunches" class="exercise-link">
+            <article class="exercise-card fade-in">
+                <img src="https://www.musculation.com/wikibody/wp-content/uploads/2021/08/shutterstock_1410668657.jpg" alt="Crunches" class="exercise-image">
+                <div class="exercise-content">
+                    <h3>Crunches</h3>
+                    <p>Renforce les abdominaux et améliore la stabilité du tronc.</p>
+                    <div class="exercise-tags">
+                        <span class="tag">Abdominaux</span>
+                        <span class="tag">Tronc</span>
+                    </div>
+                    <div class="exercise-stats">
+                        <div class="stat">
+                            <div class="stat-label">Séries</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Répétitions</div>
+                            <div class="stat-value">20</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Repos</div>
+                            <div class="stat-value">45s</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            </a>
+            <!-- Exercise Card 8 - Barbell Row -->
+            <a href="exercise-detail.html?name=barbell-row" class="exercise-link">
+            <article class="exercise-card fade-in">
+                <img src="https://thefitnessmaverick.com/wp-content/uploads/2020/10/F265CF38-5010-4DBF-BE3A-68C68A2A7E02_1_201_a-1024x598.jpeg" alt="Barbell Row" class="exercise-image">
+                <div class="exercise-content">
+                    <h3>Barbell Row</h3>
+                    <p>Exercice clé pour renforcer le dos, les biceps et l'arrière d'épaules.</p>
+                    <div class="exercise-tags">
+                        <span class="tag">Dos</span>
+                        <span class="tag">Biceps</span>
+                    </div>
+                    <div class="exercise-stats">
+                        <div class="stat">
+                            <div class="stat-label">Séries</div>
+                            <div class="stat-value">4</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Répétitions</div>
+                            <div class="stat-value">10</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Repos</div>
+                            <div class="stat-value">90s</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            </a>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    
+    <script>
+        // Function to update exercise links with image URLs
+        function updateExerciseLinks() {
+            const exerciseLinks = document.querySelectorAll('.exercise-link');
+            
+            exerciseLinks.forEach(link => {
+                const image = link.querySelector('.exercise-image');
+                const imageUrl = image.src;
+                
+                // Get current href and add image parameter
+                const currentHref = link.getAttribute('href');
+                const separator = currentHref.includes('?') ? '&' : '?';
+                const newHref = `${currentHref}${separator}image=${encodeURIComponent(imageUrl)}`;
+                
+                // Update the link
+                link.setAttribute('href', newHref);
+            });
+        }
+        
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update exercise links with image URLs
+            updateExerciseLinks();
+            const searchInput = document.getElementById('exercise-search');
+            const exerciseCards = document.querySelectorAll('.exercise-card');
+            const exerciseLinks = document.querySelectorAll('.exercise-link');
+            const noResultsMessage = document.createElement('div');
+            
+            // Style the no results message
+            noResultsMessage.className = 'no-results-message';
+            noResultsMessage.style.textAlign = 'center';
+            noResultsMessage.style.padding = '2rem';
+            noResultsMessage.style.color = 'var(--gray)';
+            noResultsMessage.style.width = '100%';
+            noResultsMessage.style.gridColumn = '1 / -1';
+            noResultsMessage.style.display = 'none';
+            noResultsMessage.innerHTML = '<i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary);"></i><h3>Aucun exercice trouvé</h3><p>Essayez avec un autre terme de recherche</p>';
+            
+            // Add the message to the grid
+            document.querySelector('.exercises-grid').appendChild(noResultsMessage);
+            
+            // Function to filter exercises
+            function filterExercises() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+                
+                exerciseLinks.forEach((link, index) => {
+                    const card = exerciseCards[index];
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    const tags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase());
+                    
+                    // Check if the search term matches any content
+                    const isMatch = 
+                        title.includes(searchTerm) || 
+                        description.includes(searchTerm) || 
+                        tags.some(tag => tag.includes(searchTerm));
+                    
+                    // Show/hide the card
+                    if (isMatch || searchTerm === '') {
+                        link.style.display = 'block';
+                        visibleCount++;
+                        
+                        // Highlight matching text if there's a search term
+                        if (searchTerm !== '') {
+                            // Reset any previous highlighting
+                            card.innerHTML = card.innerHTML.replace(/<mark class="search-highlight">(.*?)<\/mark>/g, '$1');
+                            
+                            // Apply new highlighting (this is a simple approach - for production you might want a more robust solution)
+                            const regex = new RegExp(searchTerm, 'gi');
+                            const titleElem = card.querySelector('h3');
+                            const descElem = card.querySelector('p');
+                            
+                            if (title.includes(searchTerm)) {
+                                titleElem.innerHTML = titleElem.textContent.replace(regex, match => `<mark class="search-highlight">${match}</mark>`);
+                            }
+                            
+                            if (description.includes(searchTerm)) {
+                                descElem.innerHTML = descElem.textContent.replace(regex, match => `<mark class="search-highlight">${match}</mark>`);
+                            }
+                        }
+                    } else {
+                        link.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide the no results message
+                noResultsMessage.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+            
+            // Add event listener for search input
+            searchInput.addEventListener('input', filterExercises);
+            
+            // Add style for highlighted text
+            const style = document.createElement('style');
+            style.textContent = `.search-highlight { background-color: rgba(99, 102, 241, 0.3); color: white; border-radius: 2px; padding: 0 2px; }`;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Session • IronTrack</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .log-session-container {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            color: #fff;
+        }
+        .log-form-group {
+            margin-bottom: 1.5rem;
+        }
+        .log-form-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .log-form-group select,
+        .log-form-group input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #6366f1;
+            margin-bottom: 0.5rem;
+        }
+        .log-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        .log-session-list {
+            margin-top: 2rem;
+        }
+        .log-session-list h3 {
+            margin-bottom: 1rem;
+        }
+        .session-entry {
+            background: rgba(99,102,241,0.12);
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div id="motivationBar" style="margin:1.2rem auto 0 auto;max-width:700px;background:linear-gradient(90deg,#6366f1,#ec4899);color:#fff;border-radius:1rem;padding:0.8rem 1.5rem;display:flex;align-items:center;gap:1rem;box-shadow:0 4px 16px rgba(99,102,241,0.07);font-size:1.08rem;animation:fadeInMotivation 1.5s;">
+        <span id="motivationIcon" style="font-size:1.5rem;">💪</span>
+        <span id="motivationText">"Le progrès commence là où la zone de confort s’arrête."</span>
+    </div>
+    <style>@keyframes fadeInMotivation{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}</style>
+        <div class="container">
+            <a href="Irontrack.html" class="logo">IronTrack</a>
+        </div>
+    </nav>
+    <div class="log-session-container" style="position:relative;">
+        <div id="progressBarWrap" style="margin-bottom:1.2rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">
+                <span style="color:#a5b4fc;font-weight:600;">Progression de la séance</span>
+                <span id="progressPercent" style="color:#fff;font-size:0.95rem;">0%</span>
+            </div>
+            <div style="background:#232946;border-radius:1rem;overflow:hidden;height:14px;">
+                <div id="progressBar" style="height:14px;width:0%;background:linear-gradient(90deg,#6366f1,#ec4899);transition:width 0.4s;"></div>
+            </div>
+        </div>
+        <h1>Log de la Séance</h1>
+<p id="programmeName" style="font-size:1.1rem;color:#a5b4fc;margin-bottom:0.5rem;"></p>
+
+        <!-- Date Selection -->
+        <div class="date-selection" style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;">
+                <label for="session-date" style="margin-right:0.5rem;color:#a5b4fc;">Date:</label>
+                <input type="date" id="session-date" style="background:rgba(99,102,241,0.12);border:none;border-radius:0.5rem;padding:0.5rem;color:#fff;" value="" />
+            </div>
+            <div style="display:flex;align-items:center;">
+                <label for="session-time" style="margin-right:0.5rem;color:#a5b4fc;">Heure:</label>
+                <input type="time" id="session-time" style="background:rgba(99,102,241,0.12);border:none;border-radius:0.5rem;padding:0.5rem;color:#fff;" value="" />
+            </div>
+        </div>
+        <div id="programmeSlides" class="log-form-group"></div>
+<form id="logForm">
+            <div id="programmeOptions"></div>
+                <button type="button" id="tipsBtn" style="background:rgba(99,102,241,0.12);border:none;border-radius:0.5rem;padding:0.5rem 1rem;color:#a5b4fc;font-weight:600;cursor:pointer;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;"><span>💡</span>Conseil rapide</button>
+            <div class="log-form-actions" style="display:flex;flex-wrap:wrap;gap:1rem;">
+                <button type="submit" class="btn-primary">Ajouter à la séance</button>
+                <button type="button" id="clearSession" style="background:rgba(236,72,153,0.12);border:none;border-radius:0.5rem;padding:0.5rem 1rem;color:#f472b6;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-trash"></i> Effacer la séance</button>
+                <button type="button" id="finishSession" style="background:rgba(99,102,241,0.12);border:none;border-radius:0.5rem;padding:0.5rem 1rem;color:#a5b4fc;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:0.5rem;">Terminer la séance</button>
+            </div>
+        </form>
+        <div class="log-session-list" id="sessionList" style="margin-bottom:2rem;">
+            <h3>Exercices de la séance</h3>
+            <div id="sessionEntries"></div>
+            <div id="sessionSummary"></div>
+        </div>
+        <div id="exerciseModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(30,41,59,0.82);z-index:1000;align-items:center;justify-content:center;">
+            <div style="background:#232946;padding:2rem 2.5rem;border-radius:1.5rem;max-width:350px;text-align:center;position:relative;box-shadow:0 4px 32px #0004;">
+                <button id="closeModal" style="position:absolute;top:1rem;right:1.2rem;background:none;border:none;font-size:1.5rem;color:#fff;cursor:pointer;">&times;</button>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    <script>
+        // Programme-specific slides and options
+        const programmeSlidesData = {
+            'Force et Hypertrophie': [
+                'Objectif : Développer la force et la masse musculaire.',
+                'Favorisez des charges lourdes avec peu de répétitions (4-8).',
+                'Récupération longue entre les séries (2-3 min).',
+                'Exercices polyarticulaires recommandés.'
+            ],
+            'Perte de Poids': [
+                'Objectif : Brûler les graisses tout en maintenant la masse musculaire.',
+                'Favorisez des charges légères à modérées, plus de répétitions (12-20).',
+                'Ajoutez de l’intensité cardio (ex: circuits, HIIT).',
+                'Repos courts (30-60s) pour maximiser la dépense calorique.'
+            ],
+            'Performance Athlétique': [
+                'Objectif : Améliorer les performances sportives globales.',
+                'Variez les exercices : explosivité, agilité, endurance.',
+                'Incluez des exercices fonctionnels et de mobilité.',
+                'Travaillez la technique en priorité.'
+            ],
+            'Programme personnalisé': [
+                'Configurez votre séance selon vos propres objectifs.'
+            ]
+        };
+        const programmeOptionsData = {
+            'Force et Hypertrophie': {
+                exercises: [
+                    { value: 'developpe-couche', label: 'Développé Couché' },
+                    { value: 'squats', label: 'Squats' },
+                    { value: 'deadlift', label: 'Deadlift' },
+                    { value: 'barbell-row', label: 'Barbell Row' },
+                    { value: 'shoulder-press', label: 'Shoulder Press' }
+                ],
+                sets: { min: 3, max: 6, default: 4 },
+                reps: { min: 3, max: 8, default: 5 },
+                weight: { min: 20, max: 200, default: 60, step: 2.5 }
+            },
+            'Perte de Poids': {
+                exercises: [
+                    { value: 'squats', label: 'Squats' },
+                    { value: 'pull-ups', label: 'Pull Ups' },
+                    { value: 'crunches', label: 'Crunches' },
+                    { value: 'tractions', label: 'Tractions' }
+                ],
+                sets: { min: 3, max: 6, default: 4 },
+                reps: { min: 12, max: 20, default: 15 },
+                weight: { min: 0, max: 60, default: 10, step: 1 },
+                cardio: true
+            },
+            'Performance Athlétique': {
+                exercises: [
+                    { value: 'squats', label: 'Squats' },
+                    { value: 'deadlift', label: 'Deadlift' },
+                    { value: 'pull-ups', label: 'Pull Ups' },
+                    { value: 'barbell-row', label: 'Barbell Row' },
+                    { value: 'crunches', label: 'Crunches' }
+                ],
+                sets: { min: 2, max: 8, default: 5 },
+                reps: { min: 3, max: 15, default: 8 },
+                weight: { min: 10, max: 120, default: 40, step: 2 },
+                agility: true
+            },
+            'Programme personnalisé': {
+                exercises: [
+                    { value: 'developpe-couche', label: 'Développé Couché' },
+                    { value: 'squats', label: 'Squats' },
+                    { value: 'tractions', label: 'Tractions' },
+                    { value: 'pull-ups', label: 'Pull Ups' },
+                    { value: 'deadlift', label: 'Deadlift' },
+                    { value: 'shoulder-press', label: 'Shoulder Press' },
+                    { value: 'crunches', label: 'Crunches' },
+                    { value: 'barbell-row', label: 'Barbell Row' }
+                ],
+                sets: { min: 1, max: 10, default: 3 },
+                reps: { min: 1, max: 50, default: 10 },
+                weight: { min: 0, max: 200, default: 20, step: 1 }
+            }
+        };
+        function renderSlides(slides) {
+            const slideDiv = document.getElementById('programmeSlides');
+            let idx = 0;
+            slideDiv.innerHTML = `<div id='slideBox' style='background:#232946;padding:1rem 1.5rem;border-radius:1rem;min-height:60px;display:flex;align-items:center;justify-content:space-between;'>
+                <span id='slideText' style='flex:1;'>${slides[0]}</span>
+                <button id='slidePrev' style='margin:0 1rem;'>&lt;</button>
+                <button id='slideNext'>&gt;</button>
+            </div>`;
+            const slideText = document.getElementById('slideText');
+            document.getElementById('slidePrev').onclick = () => {
+                idx = (idx - 1 + slides.length) % slides.length;
+                slideText.textContent = slides[idx];
+            };
+            document.getElementById('slideNext').onclick = () => {
+                idx = (idx + 1) % slides.length;
+                slideText.textContent = slides[idx];
+            };
+        }
+        function renderProgrammeOptions(prog) {
+            const opts = programmeOptionsData[prog] || programmeOptionsData['Programme personnalisé'];
+            let html = '<div class="log-form-group"><label>Exercice</label>';
+            opts.exercises.forEach((ex, i) => {
+                html += `<label style='margin-right:1.5em;'><input type='radio' name='exercise' value='${ex.value}' ${i===0?'checked':''}/> ${ex.label}</label>`;
+            });
+            html += '</div>';
+            html += `<div class='log-form-group'><label>Séries: <span id='setsVal'>${opts.sets.default}</span></label><input type='range' id='sets' min='${opts.sets.min}' max='${opts.sets.max}' value='${opts.sets.default}'/></div>`;
+            html += `<div class='log-form-group'><label>Répétitions: <span id='repsVal'>${opts.reps.default}</span></label><input type='range' id='reps' min='${opts.reps.min}' max='${opts.reps.max}' value='${opts.reps.default}'/></div>`;
+            html += `<div class='log-form-group'><label>Poids (kg): <span id='weightVal'>${opts.weight.default}</span></label><input type='range' id='weight' min='${opts.weight.min}' max='${opts.weight.max}' value='${opts.weight.default}' step='${opts.weight.step}'/></div>`;
+            if (opts.cardio) {
+                html += `<div class='log-form-group'><label>Intensité Cardio:</label><label><input type='radio' name='cardio' value='faible' checked/> Faible</label><label style='margin-left:1em;'><input type='radio' name='cardio' value='moyenne'/> Moyenne</label><label style='margin-left:1em;'><input type='radio' name='cardio' value='élevée'/> Élevée</label></div>`;
+            }
+            if (opts.agility) {
+                html += `<div class='log-form-group'><label>Agilité/Mobilité:</label><label><input type='radio' name='agility' value='oui' checked/> Oui</label><label style='margin-left:1em;'><input type='radio' name='agility' value='non'/> Non</label></div>`;
+            }
+            document.getElementById('programmeOptions').innerHTML = html;
+            // Update slider values
+            const sets = document.getElementById('sets');
+            const reps = document.getElementById('reps');
+            const weight = document.getElementById('weight');
+            sets.oninput = () => document.getElementById('setsVal').textContent = sets.value;
+            reps.oninput = () => document.getElementById('repsVal').textContent = reps.value;
+            weight.oninput = () => document.getElementById('weightVal').textContent = weight.value;
+        }
+        // --- Existing code below (adapted) ---
+        // Get programme from URL
+        function getProgrammeFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('programme') || 'Programme personnalisé';
+        }
+        let programme = getProgrammeFromUrl();
+        if (!programme || !programmeOptionsData[programme]) {
+            programme = 'Force et Hypertrophie'; // Default programme
+        }
+        document.getElementById('programmeName').textContent = 'Programme : ' + programme;
+        
+        // Initialize date and time inputs with current values
+        const now = new Date();
+        const dateInput = document.getElementById('session-date');
+        const timeInput = document.getElementById('session-time');
+        
+        // Format date as YYYY-MM-DD
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        dateInput.value = `${year}-${month}-${day}`;
+        
+        // Format time as HH:MM
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        timeInput.value = `${hours}:${minutes}`;
+        renderProgrammeOptions(programme);
+
+        // Store session in localStorage for demo, key includes programme
+        // Fetch sessions from backend
+        let session = [];
+        async function fetchSessions() {
+            try {
+                const resp = await fetch('php/log_session.php');
+                if (resp.ok) {
+                    const data = await resp.json();
+                    session = data.sessions || [];
+                    renderSession();
+                }
+            } catch (e) { console.error(e); }
+        }
+        fetchSessions();
+        // Attach event listeners for buttons
+        document.getElementById('finishSession').addEventListener('click', finishSession);
+        document.getElementById('clearSession').addEventListener('click', clearSession);
+        const logForm = document.getElementById('logForm');
+        const sessionEntries = document.getElementById('sessionEntries');
+        renderSlides(programmeSlidesData[programme] || programmeSlidesData['Programme personnalisé']);
+        renderProgrammeOptions(programme);
+
+        function renderSession() {
+            // Progress bar
+            const percent = session.length ? Math.min(100, Math.round(session.length*20)) : 0;
+            document.getElementById('progressBar').style.width = percent+'%';
+            document.getElementById('progressPercent').textContent = percent+'%';
+            sessionEntries.innerHTML = session.length === 0 ? '<em>Aucun exercice ajouté.</em>' : session.map((entry,idx) => `
+                <div class='session-entry' style='display:flex;align-items:center;gap:1rem;background:rgba(99,102,241,0.18);border-left:5px solid #6366f1;box-shadow:0 2px 10px #23294622;'>
+                    <span style='font-size:1.45rem;cursor:pointer;' class='previewExercise' data-idx='${idx}' title='Détails exercice'>🏋️</span>
+                    <div style='flex:1;'>
+                        <strong>${formatExercise(entry.exercise)}</strong><br>
+                        <span style='color:#a5b4fc;'>${entry.sets} séries</span> · <span style='color:#f59e0b;'>${entry.reps} reps</span> · <span style='color:#10b981;'>${entry.weight ? entry.weight + ' kg' : '-'}</span>
+                        ${(entry.cardio)?`<span style='color:#ec4899;margin-left:1em;'>Cardio: ${entry.cardio}</span>`:''}
+                        ${(entry.agility)?`<span style='color:#38bdf8;margin-left:1em;'>Agilité: ${entry.agility}</span>`:''}
+                    </div>
+                </div>
+            `).join('');
+            renderSessionSummary();
+            // Add preview events
+            document.querySelectorAll('.previewExercise').forEach(el => {
+                el.onclick = function(){
+                    const idx = this.getAttribute('data-idx');
+                    showExerciseModal(session[idx]);
+                };
+            });
+        }
+        function formatExercise(key) {
+            const map = {
+                'developpe-couche': 'Développé Couché',
+                'squats': 'Squats',
+                'tractions': 'Tractions',
+                'pull-ups': 'Pull Ups',
+                'deadlift': 'Deadlift',
+                'shoulder-press': 'Shoulder Press',
+                'crunches': 'Crunches',
+                'barbell-row': 'Barbell Row'
+            };
+            return map[key] || key;
+        }
+        logForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            // Get values from radio and sliders
+            const exercise = document.querySelector('input[name="exercise"]:checked')?.value;
+            const sets = parseInt(document.getElementById('sets').value, 10);
+            const reps = parseInt(document.getElementById('reps').value, 10);
+            const weight = parseFloat(document.getElementById('weight').value) || null;
+            let cardio = null, agility = null;
+            if (document.querySelector('input[name="cardio"]')) {
+                cardio = document.querySelector('input[name="cardio"]:checked').value;
+            }
+            if (document.querySelector('input[name="agility"]')) {
+                agility = document.querySelector('input[name="agility"]:checked').value;
+            }
+            if (!exercise || !sets || !reps) {
+                alert('Veuillez remplir tous les champs requis.');
+                return;
+            }
+            // Add exercise to session
+            session.push({ exercise, sets, reps, weight, cardio, agility });
+            localStorage.setItem('irontrack_session_' + programme, JSON.stringify(session));
+            // Update UI
+            renderSession();
+            animateAdd();
+            logForm.reset();
+            renderProgrammeOptions(programme); // Reset to defaults
+        });
+        // Clear the current session
+        function clearSession() {
+            if (session.length === 0) {
+                alert('La séance est déjà vide.');
+                return;
+            }
+            
+            if (confirm('Voulez-vous vraiment effacer tous les exercices de cette séance ?')) {
+                session = [];
+                localStorage.removeItem('irontrack_session_' + programme);
+                renderSession();
+                alert('Séance effacée avec succès.');
+            }
+        }
+        
+        async function finishSession() {
+            if (session.length === 0) {
+                alert('Ajoutez au moins un exercice à la séance.');
+                return;
+            }
+            
+            try {
+                // Get the selected date and time
+                const dateValue = document.getElementById('session-date').value;
+                const timeValue = document.getElementById('session-time').value;
+                const workoutDateTime = new Date(`${dateValue}T${timeValue}:00`);
+                
+                // First, create the workout entry
+                const workoutResponse = await IronTrackAPI.logWorkout({
+                    programme: programme,
+                    workout_date: dateValue, // Use the selected date
+                    workout_time: timeValue, // Include the time
+                    notes: `Session ${programme} avec ${session.length} exercices`
+                });
+                
+                if (workoutResponse.success && workoutResponse.workout_id) {
+                    // Log the session data for debugging
+                    console.log('Session data:', JSON.stringify(session));
+                    
+                    // Then add each exercise to the workout
+                    for (const exercise of session) {
+                        console.log('Processing exercise:', exercise);
+                        
+                        // Make sure we have all required fields
+                        if (!exercise.exercise) {
+                            console.error('Missing exercise name:', exercise);
+                            continue; // Skip this exercise
+                        }
+                        
+                        await IronTrackAPI.logExercise({
+                            workout_id: workoutResponse.workout_id,
+                            exercise_name: exercise.exercise,
+                            sets: exercise.sets || 0,
+                            reps: exercise.reps || 0,
+                            weight: exercise.weight || 0,
+                            cardio: exercise.cardio || null,
+                            agility: exercise.agility || null
+                        });
+                    }
+                    
+                    // Clear local storage for this session
+                    localStorage.removeItem('irontrack_session_' + programme);
+                    
+                    // Show success message and redirect
+                    alert('Séance enregistrée avec succès!');
+                    window.location.href = 'statistiques.html';
+                }
+            } catch (error) {
+                console.error('Erreur lors de l\'enregistrement de la séance:', error);
+                alert('Erreur lors de l\'enregistrement de la séance: ' + error.message);
+            }
+        }
+        renderSession();
+    // --- Motivational Quotes Cycling ---
+const motivationQuotes = [
+    {icon:'💪', text:'"Le progrès commence là où la zone de confort s’arrête."'},
+    {icon:'🔥', text:'"Chaque répétition te rapproche de tes objectifs."'},
+    {icon:'🏆', text:'"La persévérance bat le talent."'},
+    {icon:'⚡', text:'"Donne tout, ne lâche rien !"'},
+    {icon:'🧠', text:'"Le mental construit le muscle."'},
+    {icon:'⏳', text:'"Petit progrès chaque jour = grand résultat."'}
+];
+let quoteIdx = 0;
+setInterval(() => {
+    quoteIdx = (quoteIdx + 1) % motivationQuotes.length;
+    document.getElementById('motivationIcon').textContent = motivationQuotes[quoteIdx].icon;
+    document.getElementById('motivationText').textContent = motivationQuotes[quoteIdx].text;
+}, 6500);
+
+// --- Animated Feedback on Add ---
+function animateAdd() {
+    const bar = document.getElementById('progressBar');
+    bar.style.boxShadow = '0 0 16px 3px #6366f1cc';
+    setTimeout(()=>{bar.style.boxShadow='';}, 600);
+}
+
+// --- Tips Modal ---
+const tipsBtn = document.getElementById('tipsBtn');
+tipsBtn.onclick = function() {
+    const tips = [
+        'Hydrate-toi régulièrement pendant la séance.',
+        'Soigne la technique avant d’augmenter les charges.',
+        'Un bon échauffement réduit le risque de blessure.',
+        'Note tes sensations pour mieux progresser.',
+        'Le repos est aussi important que l’entraînement.'
+    ];
+    const tip = tips[Math.floor(Math.random()*tips.length)];
+    showModal('💡 Conseil du jour', tip);
+};
+
+// --- Exercise Preview Modal ---
+function showExerciseModal(entry) {
+    let html = `<h2 style='font-size:1.3rem;margin-bottom:0.5em;'>${formatExercise(entry.exercise)}</h2>`;
+    html += `<div style='font-size:1.1rem;margin-bottom:1em;'>`;
+    html += `<span style='color:#a5b4fc;'><b>Séries:</b> ${entry.sets}</span> · <span style='color:#f59e0b;'><b>Reps:</b> ${entry.reps}</span> · <span style='color:#10b981;'><b>Poids:</b> ${entry.weight ? entry.weight + ' kg' : '-'}</span><br>`;
+    if(entry.cardio) html += `<span style='color:#ec4899;'><b>Cardio:</b> ${entry.cardio}</span><br>`;
+    if(entry.agility) html += `<span style='color:#38bdf8;'><b>Agilité:</b> ${entry.agility}</span><br>`;
+    html += `</div>`;
+    html += `<div style='margin-top:0.7em;color:#94a3b8;font-size:0.98rem;'>Astuce : Concentre-toi sur la forme, pas seulement le poids !</div>`;
+    showModal('Détail exercice', html);
+}
+function showModal(title, content) {
+    const modal = document.getElementById('exerciseModal');
+    const modalContent = document.getElementById('modalContent');
+    modalContent.innerHTML = `<div style='font-size:1.2rem;font-weight:700;margin-bottom:0.8em;'>${title}</div>${content}`;
+    modal.style.display = 'flex';
+}
+document.getElementById('closeModal').onclick = function() {
+    document.getElementById('exerciseModal').style.display = 'none';
+};
+window.onclick = function(e) {
+    if(e.target === document.getElementById('exerciseModal')) document.getElementById('exerciseModal').style.display = 'none';
+};
+
+// --- Session Summary ---
+function renderSessionSummary() {
+    const sumDiv = document.getElementById('sessionSummary');
+    if (!session.length) { sumDiv.innerHTML = ''; return; }
+    let totalSets = 0, totalReps = 0, totalWeight = 0;
+    session.forEach(e => {
+        totalSets += e.sets;
+        totalReps += e.reps * e.sets;
+        totalWeight += (e.weight||0) * e.sets * e.reps;
+    });
+    sumDiv.innerHTML = `<div style='margin-top:1.5em;padding:1em 1.2em;background:rgba(99,102,241,0.09);border-radius:1rem;display:flex;align-items:center;gap:2.5em;justify-content:center;font-size:1.1rem;'>
+        <span title='Total séries' style='color:#a5b4fc;'><b>🌀</b> ${totalSets} séries</span>
+        <span title='Total reps' style='color:#f59e0b;'><b>🔁</b> ${totalReps} reps</span>
+        <span title='Volume total' style='color:#10b981;'><b>🏋️</b> ${totalWeight} kg</span>
+    </div>`;
+}
+</script>
+</body>
+</html>

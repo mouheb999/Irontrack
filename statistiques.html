@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronTrack - Statistiques</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Stats Page Specific Styles */
+        .stats-header {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            text-align: center;
+        }
+
+        .stats-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stats-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon i {
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .chart-section {
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .chart-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            color: var(--light);
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        .records-section {
+            padding: 2rem;
+        }
+
+        .records-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .record-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .record-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+        }
+
+        .record-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .record-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .record-icon i {
+            color: var(--light);
+        }
+
+        .record-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.125rem;
+            color: var(--light);
+        }
+
+        .record-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--light);
+            margin: 1rem 0;
+        }
+
+        .record-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .stats-header {
+                padding: 3rem 1.5rem;
+            }
+
+            .stats-header h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid,
+            .chart-grid,
+            .records-grid {
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo">IronTrack</a>
+            <div class="nav-menu">
+                <a href="Irontrack.html">Exercices</a>
+                <a href="programmes.html">Programmes</a>
+                <a href="statistiques.html" class="active">Statistiques</a>
+                <a href="profil.html">Profil</a>
+            </div>
+            <div class="nav-actions">
+                <a href="parametres.html" class="btn btn-icon">
+                    <i class="fas fa-gear"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Stats Header -->
+    <header class="stats-header">
+        <h1>Statistiques et Progrès</h1>
+        <p>Suivez vos performances et visualisez vos progrès au fil du temps.</p>
+        
+        <!-- Date Range Controls -->
+        <div class="date-controls" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center;">
+            <div class="date-range-selector" style="display:flex;background:rgba(30,41,59,0.5);border-radius:0.5rem;overflow:hidden;">
+                <button id="day-view" class="date-btn active" data-range="day">Jour</button>
+                <button id="week-view" class="date-btn" data-range="week">Semaine</button>
+                <button id="month-view" class="date-btn" data-range="month">Mois</button>
+                <button id="year-view" class="date-btn" data-range="year">Année</button>
+            </div>
+            
+            <div class="date-navigation" style="display:flex;align-items:center;gap:0.5rem;">
+                <button id="prev-date" class="btn btn-icon"><i class="fas fa-chevron-left"></i></button>
+                <span id="current-date-range" style="background:rgba(30,41,59,0.5);padding:0.5rem 1rem;border-radius:0.5rem;min-width:180px;text-align:center;">Cette semaine</span>
+                <button id="today-date" class="btn btn-icon" title="Aujourd'hui"><i class="fas fa-calendar-day"></i></button>
+                <button id="next-date" class="btn btn-icon"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </header>
+    
+    <style>
+        .date-btn {
+            background: none;
+            border: none;
+            color: #a5b4fc;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .date-btn.active {
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+            color: white;
+            font-weight: 600;
+        }
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(99,102,241,0.1);
+            color: #a5b4fc;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-icon:hover {
+            background: rgba(99,102,241,0.2);
+            color: white;
+        }
+    </style>
+
+    <!-- Quick Stats -->
+    <section class="stats-grid">
+        <div class="stat-card fade-in">
+            <div class="stat-icon">
+                <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-value" id="calories-value">--</div>
+            <div class="stat-label">Calories Brûlées Estimées</div>
+        </div>
+
+        <div class="stat-card fade-in">
+            <div class="stat-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+            <div class="stat-value" id="workouts-value">--</div>
+            <div class="stat-label">Séances Complétées</div>
+        </div>
+
+        <div class="stat-card fade-in">
+            <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-value" id="time-value">--</div>
+            <div class="stat-label">Temps Total d'Entraînement</div>
+        </div>
+
+        <div class="stat-card fade-in">
+            <div class="stat-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-value" id="records-value">--</div>
+            <div class="stat-label">Records Personnels</div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="chart-section">
+        <div class="chart-grid">
+            <div class="chart-card fade-in">
+                <div class="chart-header">
+                    <h2>Progression de Force</h2>
+                    <div class="chart-actions">
+                        <button class="btn btn-icon">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="strengthChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card fade-in">
+                <div class="chart-header">
+                    <h2>Volume d'Entraînement</h2>
+                    <div class="chart-actions">
+                        <button class="btn btn-icon">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="volumeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Records Section -->
+    <section class="records-section">
+        <div class="records-grid" id="records-container">
+            <!-- Personal records will be dynamically added here -->
+            <div class="record-card fade-in" id="no-records" style="display:none;">
+                <div class="record-header">
+                    <div class="record-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h3 class="record-title">Pas encore de records</h3>
+                </div>
+                <div class="record-value">Commencez à enregistrer vos séances</div>
+                <div class="record-meta">
+                    <span>Vos records personnels apparaîtront ici</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/api.js"></script>
+    <script>
+        // Initialize charts with empty data
+        const strengthCtx = document.getElementById('strengthChart').getContext('2d');
+        const volumeCtx = document.getElementById('volumeChart').getContext('2d');
+
+        const gradientFill = strengthCtx.createLinearGradient(0, 0, 0, 400);
+        gradientFill.addColorStop(0, 'rgba(99, 102, 241, 0.2)');
+        gradientFill.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+        // Create charts with placeholder data
+        let strengthChart = new Chart(strengthCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Force (kg)',
+                    data: [],
+                    borderColor: '#6366f1',
+                    backgroundColor: gradientFill,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#64748b'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#64748b'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Volume Chart
+        let volumeChart = new Chart(volumeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+                datasets: [{
+                    label: 'Volume (kg)',
+                    data: [0, 0, 0, 0, 0, 0, 0],
+                    backgroundColor: '#6366f1',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#64748b'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#64748b'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Date range variables
+        let currentRange = 'week'; // Default to week view
+        let currentDate = new Date();
+        
+        // Format date for display
+        function formatDateRange(date, range) {
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            const dateStr = date.toLocaleDateString('fr-FR', options);
+            
+            switch(range) {
+                case 'day':
+                    return dateStr;
+                case 'week':
+                    const startOfWeek = new Date(date);
+                    startOfWeek.setDate(date.getDate() - date.getDay() + 1); // Monday
+                    const endOfWeek = new Date(startOfWeek);
+                    endOfWeek.setDate(startOfWeek.getDate() + 6); // Sunday
+                    return `${startOfWeek.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})} - ${endOfWeek.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short', year: 'numeric'})}`;
+                case 'month':
+                    return date.toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'});
+                case 'year':
+                    return date.toLocaleDateString('fr-FR', {year: 'numeric'});
+                default:
+                    return dateStr;
+            }
+        }
+        
+        // Update the date range display
+        function updateDateRangeDisplay() {
+            document.getElementById('current-date-range').textContent = formatDateRange(currentDate, currentRange);
+        }
+        
+        // Navigate to previous period
+        function goToPrevious() {
+            switch(currentRange) {
+                case 'day':
+                    currentDate.setDate(currentDate.getDate() - 1);
+                    break;
+                case 'week':
+                    currentDate.setDate(currentDate.getDate() - 7);
+                    break;
+                case 'month':
+                    currentDate.setMonth(currentDate.getMonth() - 1);
+                    break;
+                case 'year':
+                    currentDate.setFullYear(currentDate.getFullYear() - 1);
+                    break;
+            }
+            updateDateRangeDisplay();
+            fetchStatistics();
+        }
+        
+        // Navigate to next period
+        function goToNext() {
+            switch(currentRange) {
+                case 'day':
+                    currentDate.setDate(currentDate.getDate() + 1);
+                    break;
+                case 'week':
+                    currentDate.setDate(currentDate.getDate() + 7);
+                    break;
+                case 'month':
+                    currentDate.setMonth(currentDate.getMonth() + 1);
+                    break;
+                case 'year':
+                    currentDate.setFullYear(currentDate.getFullYear() + 1);
+                    break;
+            }
+            updateDateRangeDisplay();
+            fetchStatistics();
+        }
+        
+        // Go to today
+        function goToToday() {
+            currentDate = new Date();
+            updateDateRangeDisplay();
+            fetchStatistics();
+        }
+        
+        // Change the date range view
+        function changeRange(range) {
+            currentRange = range;
+            
+            // Update active button
+            document.querySelectorAll('.date-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-range="${range}"]`).classList.add('active');
+            
+            updateDateRangeDisplay();
+            fetchStatistics();
+        }
+        
+        // Fetch statistics from the API
+        async function fetchStatistics() {
+            try {
+                // Format date parameters based on current range
+                let startDate, endDate;
+                
+                switch(currentRange) {
+                    case 'day':
+                        startDate = new Date(currentDate);
+                        endDate = new Date(currentDate);
+                        break;
+                    case 'week':
+                        startDate = new Date(currentDate);
+                        startDate.setDate(currentDate.getDate() - currentDate.getDay() + 1); // Monday
+                        endDate = new Date(startDate);
+                        endDate.setDate(startDate.getDate() + 6); // Sunday
+                        break;
+                    case 'month':
+                        startDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+                        endDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+                        break;
+                    case 'year':
+                        startDate = new Date(currentDate.getFullYear(), 0, 1);
+                        endDate = new Date(currentDate.getFullYear(), 11, 31);
+                        break;
+                }
+                
+                // Format dates for API
+                const startDateStr = startDate.toISOString().split('T')[0];
+                const endDateStr = endDate.toISOString().split('T')[0];
+                
+                const response = await IronTrackAPI.request(`php/api/stats_api.php?start_date=${startDateStr}&end_date=${endDateStr}&range=${currentRange}`);
+                if (response && response.stats) {
+                    updateStatistics(response.stats);
+                }
+            } catch (error) {
+                console.error('Error fetching statistics:', error);
+            }
+        }
+
+        // Update the UI with statistics
+        function updateStatistics(stats) {
+            // Update summary stats
+            document.getElementById('calories-value').textContent = stats.total_calories.toLocaleString();
+            document.getElementById('workouts-value').textContent = stats.total_workouts;
+            
+            // Convert minutes to hours and minutes
+            const hours = Math.floor(stats.total_time / 60);
+            const minutes = stats.total_time % 60;
+            document.getElementById('time-value').textContent = `${hours}h${minutes > 0 ? ' ' + minutes + 'm' : ''}`;
+            
+            // Update records count
+            const recordsCount = stats.personal_records ? stats.personal_records.length : 0;
+            document.getElementById('records-value').textContent = recordsCount;
+            
+            // Update personal records
+            updatePersonalRecords(stats.personal_records);
+            
+            // Update charts
+            if (stats.strength_progress && stats.strength_progress.labels.length > 0) {
+                updateStrengthChart(stats.strength_progress.labels, stats.strength_progress.data);
+            }
+            
+            if (stats.volume_by_day) {
+                updateVolumeChart(stats.volume_by_day);
+            }
+        }
+
+        // Update personal records section
+        function updatePersonalRecords(records) {
+            const container = document.getElementById('records-container');
+            
+            // Clear existing records
+            container.innerHTML = '';
+            
+            if (!records || records.length === 0) {
+                document.getElementById('no-records').style.display = 'block';
+                container.appendChild(document.getElementById('no-records'));
+                return;
+            }
+            
+            // Add each record
+            records.forEach(record => {
+                const recordCard = document.createElement('div');
+                recordCard.className = 'record-card fade-in';
+                recordCard.innerHTML = `
+                    <div class="record-header">
+                        <div class="record-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3 class="record-title">${record.name}</h3>
+                    </div>
+                    <div class="record-value">${record.max_weight} kg</div>
+                    <div class="record-meta">
+                        <span>Record personnel</span>
+                    </div>
+                `;
+                container.appendChild(recordCard);
+            });
+        }
+
+        // Update strength chart
+        function updateStrengthChart(labels, data) {
+            strengthChart.data.labels = labels;
+            strengthChart.data.datasets[0].data = data;
+            strengthChart.update();
+        }
+
+        // Update volume chart
+        function updateVolumeChart(volumeData) {
+            volumeChart.data.datasets[0].data = volumeData;
+            volumeChart.update();
+        }
+
+        // Set up event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize date range display
+            updateDateRangeDisplay();
+            
+            // Date range buttons
+            document.querySelectorAll('.date-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    changeRange(btn.dataset.range);
+                });
+            });
+            
+            // Navigation buttons
+            document.getElementById('prev-date').addEventListener('click', goToPrevious);
+            document.getElementById('next-date').addEventListener('click', goToNext);
+            document.getElementById('today-date').addEventListener('click', goToToday);
+            
+            // Load initial statistics
+            fetchStatistics();
+        });
+    </script>
+</body>
+</html>
